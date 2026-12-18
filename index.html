@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#101713" />
+    <meta name="description" content="Woozex Enduro — 3D enduro riding prototype." />
+    <title>Woozex Enduro — Forest Ride</title>
+  </head>
+  <body>
+    <main id="app">
+      <div id="game-root" aria-label="Игровая 3D-сцена"></div>
+      <section id="garage-panel" class="garage-panel is-hidden" aria-label="Гараж и магазин">
+        <button id="garage-close" class="garage-close" type="button" aria-label="Закрыть гараж">×</button>
+        <div id="garage-content"></div>
+      </section>
+      <div class="orientation-overlay">ПОВЕРНИ ТЕЛЕФОН <span>ГОРИЗОНТАЛЬНО</span></div>
+
+      <section class="hud" aria-label="Игровой интерфейс">
+        <header class="topbar">
+          <div class="brand">
+            <div class="brand-mark">WOOZEX<span>.</span></div>
+            <div class="brand-subtitle">ENDURO EXPERIENCE</div>
+          </div>
+
+          <div class="topbar-right">
+            <div class="pill"><i class="status-dot"></i><span>WOOZEX WORLD</span></div>
+            <label class="quality-box" for="quality-select">
+              GRAPHICS
+              <select id="quality-select" aria-label="Качество графики">
+                <option value="low">LOW</option>
+                <option value="medium" selected>MEDIUM</option>
+                <option value="high">HIGH</option>
+              </select>
+            </label>
+            <button id="map-toggle" class="garage-toggle" type="button">ГОРНЫЙ ПЕРЕВАЛ · 100 XP</button>
+            <button id="garage-toggle" class="garage-toggle" type="button">ГАРАЖ</button>
+            <button id="audio-toggle" class="icon-button audio-toggle" type="button" aria-label="Звук включён">♫</button>
+            <button id="help-toggle" class="icon-button" type="button" aria-label="Управление" aria-expanded="true">?</button>
+          </div>
+        </header>
+
+        <aside id="help-panel" class="help-panel">
+          <h2 class="help-title">RIDE CONTROLS</h2>
+          <div class="help-row"><span>Газ</span><span>W / ↑</span></div>
+          <div class="help-row"><span>Тормоз / назад</span><span>S / ↓</span></div>
+          <div class="help-row"><span>Поворот</span><span>A / D</span></div>
+          <div class="help-row"><span>Ускорение</span><span>SHIFT</span></div>
+          <div class="help-row"><span>Смена карты</span><span>M</span></div>
+          <div class="help-row"><span>Сесть / слезть</span><span>E</span></div>
+          <div class="help-row"><span>Взаимодействие</span><span>F</span></div>
+          <div class="help-row"><span>Пешком / бег</span><span>WASD / SHIFT</span></div>
+          <p class="help-note">На телефоне используй экранные кнопки. Следы шин остаются на грунте во время движения.</p>
+        </aside>
+
+        <div class="bottom-left">
+          <div class="speed-card">
+            <div class="speed-topline"><span>SPEED</span><span id="ride-state">IDLE</span></div>
+            <div class="speed-reading"><strong id="speed-value">00</strong><span class="speed-unit">KM/H</span></div>
+            <div class="speed-foot"><span>GEAR <strong id="gear-value">1</strong></span><span><strong id="fps-value">60</strong> FPS</span></div>
+            <div class="progress-line"><span id="mode-value">МОТОЦИКЛ</span><span>₽ <b id="money-value">0</b> · XP <b id="xp-value">0</b></span></div><div class="vehicle-status"><span>БЕНЗИН <b id="fuel-value">100%</b></span><span>УРОН <b id="damage-value">0%</b></span></div>
+          </div>
+          <div class="hint"><b>WASD</b> — движение<br /><b>SHIFT</b> — ускорение</div>
+        </div>
+
+        <div id="touch-controls" class="touch-controls is-hidden" aria-label="Сенсорное управление">
+          <div class="touch-side">
+            <button class="touch-btn" type="button" data-control="left" aria-label="Повернуть влево">◀</button>
+            <button class="touch-btn" type="button" data-control="right" aria-label="Повернуть вправо">▶</button>
+          </div>
+          <div class="touch-side">
+            <button class="touch-btn brake" type="button" data-control="brake" aria-label="Тормоз"><span>BRAKE</span></button>
+            <button class="touch-btn boost" type="button" data-control="boost" aria-label="Ускорение">N₂O</button>
+            <button class="touch-btn gas" type="button" data-control="throttle" aria-label="Газ"><span>GAS</span></button>
+          </div>
+        </div>
+
+        <div class="foot-actions"><button id="dismount-button" type="button">E · СЛЕЗТЬ / СЕСТЬ</button><button id="interact-button" type="button">F · ВЗАИМОДЕЙСТВИЕ</button></div>
+        <div id="mountain-objective" class="mountain-objective is-hidden">ГОРНЫЙ МАРШРУТ · 0/4</div>
+        <div id="quest-message" class="quest-message is-hidden"></div>
+        <div class="build-tag">BUILD 0.7.0 · THREE.JS</div>
+      </section>
+    </main>
+
+    <script type="module" src="./src/engine.js"></script>
+  </body>
+</html>
